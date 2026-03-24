@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Cosas que Amo de Ti</title>
+    <style>
+        :root {
+            --primary-pink: #ffb7c5;
+            --dark-pink: #ff4d6d;
+            --soft-white: #fff5f7;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--soft-white);
+            background-image: radial-gradient(var(--primary-pink) 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.1);
+            max-width: 800px;
+            width: 90%;
+        }
+
+        h1 {
+            color: var(--dark-pink);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin: 10px 0;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(255, 77, 109, 0.15);
+            border-bottom: 3px solid var(--dark-pink);
+        }
+
+        .number {
+            background: var(--soft-white);
+            color: var(--dark-pink);
+            font-weight: bold;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .text {
+            color: var(--text-color);
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--dark-pink);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .heart-icon {
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="heart-icon">❤️</div>
+        <h1>100 Cosas que Amo de Ti</h1>
+        <p class="subtitle">De Mi, Para Tu</p>
+    </header>
+
+    <div class="grid-container" id="list-container"></div>
+
+    <footer>
+        Te Amo Mucho Corazón De Melón❤️
+    </footer>
+
+    <script>
+    
+        const razones = [
+            "Tu Enorme Qlote Cuando Me Ahogas",
+            "Tu Puchaina Ricolina",
+            "Tus Tts Sauvecitas",
+            "Tu Cabello",
+            "Tus Ojitos Cuando Me Miras",
+            "Tus Abrazos Que Me Hacen Sentir Seguro",
+            "Tu Boca Cuando Me La Mamas",
+            "Tus Labios Cuando Me Besas",
+            "Las Babosadas Que Dices",
+            "Cuando Dices Que Me Amas",
+            "Cuando Me Cuentas Tu Dia",
+            "Tu Voz Cuando Me Dices Papi.",
+            "Tus Manitas Chikitas",
+            "Nunca Te Rindes Ante Nada",
+            "El Como Haces Que Mis Malos Dias Mejoren",
+            "Tus Historias De Lo Que Te Ha Pasado",
+            "Tu Cuerpo. Mami Amo Tu CUERPOOOOOOOOO",
+            "Cuando Te Haces Las Uñas, Que Rika Te Vez Mi Amor",
+            "La Forma En El Que Te Vistes",
+            "La Conexion Que Tenemos",
+            "Tus Locuras",
+            "El Como Te Expresas Hacia Mi",
+            "Cuando Me Calientas",
+            "Las Fotos Que Me Mandas",
+            "Tu Sonrisa",
+            "La Manera En La Que Me Besas",
+            "Tus Besos Desesperados",
+            "Lo Mucho Que Aprendo De Ti",
+            "Tu Creatividad",
+            "Amo Que Me Ames",
+            "El Como Cuidas De Tu Familia",
+            "Tu Agi",
+            "Cuando Hablas Como Retrasada",
+            "Todo Lo Que Hacemos En La Cama",
+            "Nuestras Llamadas En La Noche",
+            "Tu Lado Caliente Mami",
+            "Tu Olor",
+            "La Manera En Que Me Tomas De La Mano",
+            "Tu Ternura",
+            "Tu Amor",
+            "Tu Cariño",
+            "El Sonido De Tu Puchaina",
+            "Cuando Estas De Espaldas Y Te Veo El Qlote",
+            "Bañarnos Juntos",
+            "Cuando Mueves El Qlo",
+            "Tus Cartitas",
+            "Tu Sonrisa",
+            "Tus Pestañas.",
+            "Cuando Me Llenas De Gloss Mis Cachetes",
+            "Tu Presencia",
+            "Cuando Estas En Cima De Mi",
+            "Lo Detallista Que Eres",
+            "Tus Ganas De Ayudarme Siempre",
+            "La Menera En La Que Precupas Por Mi",
+            "Tu Manera De Amarme",
+            "Tu Lado Infantil Y Divertido.",
+            "Tus Gritos Por Emocion",
+            "Tus Gritos Cuando Yo Te Doy",
+            "Tu Esencia Unica",
+            "Tus Mensajitos De Buenos Dias",
+            "Cuando Salimos Al Parque Y Nos Decimos Babosadas",
+            "Cuando Me Dices Que Soy Tuyo",
+            "Cuando Piensas En Mi",
+            "Cuando Piensas En Mi Vrgota",
+            "Las Mmdas Que Me Das",
+            "Cuando Me Besas El Cuello",
+            "Comer Junto A Ti",
+            "Tus Tiki Tokos Que Me Mandas",
+            "Tu Lengua Cuando Me Lo Pasas",
+            "Nuestros Besos Todos Raros",
+            "La Forma En Que Me Amas",
+            "Tu Lado Cursi",
+            "Lo Unica Que Eres",
+            "Tu Forma De Expresarte",
+            "Tu Carácter",
+            "Tus Labios Llenos De Gloss",
+            "Cuando Me Dejas Oliendo A Ti",
+            "Nuestras Fotos Juntos",
+            "Cuando Te Pones La Bandita En El Cabello",
+            "Tu Lado Darketa",
+            "Tu Delineado",
+            "La Paz Que Me Transmites.",
+            "Cuando Te Cuento Mis Cosas Y Siempre Me Escuchas",
+            "Cuando Me Dices Lo Mucho Que Te Gustan Las Coasas Que Te Hago",
+            "Lo Detallista Que Eres",
+            "Las Fotos Que Me Mandas De Tu Qlote",
+            "Cuando Me Dices Que Me Quieres Comer",
+            "Tus Colores Favoritos Por Que Me Recuerdan A Ti",
+            "Lo Bien Que Nos Complementamos",
+            "Tus Ganas De Ayudame Siempre",
+            "Tus Mensajes Cuando Dices Que Me Daras Tu Cola",
+            "Amo Ver Tu Qlote, Es Hinóptizante",
+            "Que Apesar De Que Todo Vaya Mal Siempre Vas Con Todo",
+            "La Forma En La Que Bailas",
+            "Tus Sueños Y Tus Metas",
+            "Tu Rica Puchaina Otra Vez",
+            "Tu Manera De Resolver",
+            "Cuando Eres Tu Misma Conmigo",
+            "Cuando Me Miras En Misionero",
+            "Simplemente Te Amo Por Quien Eres."
+        ];
+
+        const container = document.getElementById('list-container');
+
+        razones.forEach((razon, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="number">${index + 1}</div>
+                <div class="text">${razon}</div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
